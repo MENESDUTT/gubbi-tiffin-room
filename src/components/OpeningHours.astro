@@ -1,0 +1,59 @@
+---
+import { restaurant } from '../data/restaurant';
+import { formatTime } from '../lib/hours';
+
+const week = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+const rows = week.map((day) => {
+  const hours = restaurant.openingHours.find((entry) => entry.day === day);
+  return {
+    day,
+    text: hours ? `${formatTime(hours.opens)} to ${formatTime(hours.closes)}` : 'Closed',
+  };
+});
+---
+
+<table>
+  <caption class="visually-hidden">Opening hours</caption>
+  <tbody>
+    {rows.map(({ day, text }) => (
+      <tr>
+        <th scope="row">{day}</th>
+        <td>{text}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--steel);
+  }
+
+  th,
+  td {
+    padding-block: 0.625rem;
+    text-align: left;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+/** Says "Serving now" during the given hours. Shown by scripts/live-hours.ts. */
+interface Props {
+  from: string;
+  until: string;
+}
+
+const { from, until } = Astro.props;
+---
+
+<span class="badge" data-from={from} data-until={until} hidden>
+  Serving now
+</span>
+
+<style>
+  .badge {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border-radius: 0.25rem;
+    background: var(--marigold);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+</style>

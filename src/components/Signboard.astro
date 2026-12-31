@@ -1,0 +1,57 @@
+---
+/** A blue enamel signboard with a painted white line and four screws. */
+interface Props {
+  /** Extra class names from the page using it. */
+  class?: string;
+}
+
+// "rest" carries the marker Astro adds so that a page's own styles can reach this div.
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['signboard', className]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  .signboard {
+    position: relative;
+    --signboard-padding: clamp(2rem, 5vw, 4rem);
+    padding: var(--signboard-padding);
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, #1a46bd, var(--enamel) 45%, var(--enamel-deep));
+    color: var(--white);
+  }
+
+  /* The painted line. */
+  .signboard::before {
+    content: '';
+    position: absolute;
+    inset: 0.625rem;
+    border: 2px solid var(--white);
+    border-radius: 1rem;
+    pointer-events: none;
+  }
+
+  /* The screws: one small circle drawn in each corner. */
+  .signboard::after {
+    --screw: radial-gradient(
+      circle closest-side,
+      #fff,
+      #a9b5c5 60%,
+      #55627a 90%,
+      transparent
+    );
+    content: '';
+    position: absolute;
+    inset: 1.125rem;
+    background:
+      var(--screw) top left,
+      var(--screw) top right,
+      var(--screw) bottom left,
+      var(--screw) bottom right;
+    background-repeat: no-repeat;
+    background-size: 0.75rem 0.75rem;
+    pointer-events: none;
+  }
+</style>

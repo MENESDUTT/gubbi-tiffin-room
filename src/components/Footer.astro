@@ -1,0 +1,78 @@
+---
+import { restaurant } from '../data/restaurant';
+
+const { address, phone, email } = restaurant;
+---
+
+<footer class="section">
+  <div class="container footer">
+    <div>
+      <p class="name">{restaurant.name}</p>
+      <p class="kannada" lang="kn">
+        {restaurant.nameKannada}
+      </p>
+    </div>
+    <address>
+      {address.street}
+      <br />
+      {address.area}, {address.city} {address.postalCode}
+    </address>
+    <ul>
+      <li>
+        <a href={`tel:${phone.link}`}>{phone.display}</a>
+      </li>
+      <li>
+        <a href={`mailto:${email}`}>{email}</a>
+      </li>
+    </ul>
+    <p>{restaurant.hoursSummary}</p>
+    {restaurant.isSample && (
+      <p class="note">
+        This is a sample website. The restaurant, its address and its phone number are
+        made up.
+      </p>
+    )}
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2rem;
+    padding-block: 3rem;
+  }
+
+  .name {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    font-stretch: 112%;
+  }
+
+  .kannada {
+    color: var(--marigold);
+    font-weight: 700;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  .note {
+    grid-column: 1 / -1;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+    color: var(--steel);
+    font-size: var(--text-sm);
+  }
+</style>

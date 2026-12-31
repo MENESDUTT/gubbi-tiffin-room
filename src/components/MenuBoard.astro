@@ -1,0 +1,133 @@
+---
+/** One section of the menu, such as Breakfast, painted on its own signboard. */
+import { formatTime } from '../lib/hours';
+import { isVegan, type MenuSection } from '../lib/menu';
+import ServingBadge from './ServingBadge.astro';
+import Signboard from './Signboard.astro';
+
+interface Props {
+  section: MenuSection;
+}
+
+const { section } = Astro.props;
+const { served } = section;
+const servedText = served
+  ? `${formatTime(served.from)} to ${formatTime(served.until)}`
+  : 'All day';
+---
+
+<section id={section.id} aria-labelledby={`${section.id}-title`} data-menu-section>
+  <Signboard>
+    <header>
+      <h2 id={`${section.id}-title`}>{section.title}</h2>
+      <p class="kannada" lang="kn">
+        {section.kannada}
+      </p>
+      <p class="served">
+        {servedText}
+        {served && <ServingBadge from={served.from} until={served.until} />}
+      </p>
+    </header>
+
+    <ul class="dishes">
+      {section.items.map((dish) => (
+        <li data-contains={dish.contains.join(' ')}>
+          <div class="line">
+            <h3>{dish.name}</h3>
+            <span class="dots" />
+            <p class="price">₹{dish.price}</p>
+          </div>
+          <p class="dish-kannada" lang="kn">
+            {dish.kannada}
+          </p>
+          <p class="description">{dish.description}</p>
+          <p class="contains">
+            {dish.contains.length > 0 && `Contains ${dish.contains.join(', ')}`}
+            {isVegan(dish) && (dish.contains.length > 0 ? ' · Vegan' : 'Vegan')}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Signboard>
+</section>
+
+<style>
+  section {
+    margin-top: 1.5rem;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+  }
+
+  .kannada {
+    color: var(--marigold);
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .served {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin-left: auto;
+    font-weight: 600;
+  }
+
+  .dishes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
+    margin-top: 2rem;
+  }
+
+  .line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  h3,
+  .price {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-stretch: 108%;
+    letter-spacing: 0;
+  }
+
+  /* The dotted line that leads your eye from the dish to its price. */
+  .dots {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted rgb(255 255 255 / 0.45);
+  }
+
+  .price {
+    color: var(--marigold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dish-kannada {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .description {
+    max-width: 38ch;
+    margin-top: 0.25rem;
+  }
+
+  .contains {
+    margin-top: 0.25rem;
+    color: #c9d6f5;
+    font-size: var(--text-sm);
+  }
+</style>

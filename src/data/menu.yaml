@@ -1,0 +1,176 @@
+# The menu. This is the only place dishes and prices are written.
+# The menu page, the home page, the Google data and llms.txt all read this file.
+#
+# A dish needs:   name, kannada, description, price (rupees, no symbol)
+# It can also have:
+#   contains: any of [dairy, wheat, nuts]     ghee, butter and curd count as dairy
+#   popular:  true                            shows it on the home page (needs an image)
+#   image:    a picture in src/assets/dishes  .jpg, .png, .webp or .svg
+#
+# If something is missing or misspelt, "npm run build" stops and says where.
+
+- id: breakfast
+  order: 1
+  title: Breakfast
+  kannada: ತಿಂಡಿ
+  served: { from: '06:30', until: '11:30' }
+  items:
+    - name: Idli vada
+      kannada: ಇಡ್ಲಿ ವಡೆ
+      description: Two steamed idli and a crisp urad dal vada, with coconut chutney and sambar.
+      price: 75
+      popular: true
+      image: ../assets/dishes/idli-vada.svg
+    - name: Masala dosa
+      kannada: ಮಸಾಲೆ ದೋಸೆ
+      description: Crisp and brown outside, with red chutney and potato palya folded in. Butter on top.
+      price: 85
+      contains: [dairy]
+      popular: true
+      image: ../assets/dishes/masala-dosa.svg
+    - name: Chow chow bath
+      kannada: ಚೌ ಚೌ ಬಾತ್
+      description: One scoop of khara bath and one of kesari bath, for people who can't choose.
+      price: 85
+      contains: [dairy, wheat, nuts]
+      popular: true
+      image: ../assets/dishes/chow-chow-bath.svg
+    - name: Idli
+      kannada: ಇಡ್ಲಿ
+      description: Two, steamed, with coconut chutney and sambar.
+      price: 45
+    - name: Rava idli
+      kannada: ರವೆ ಇಡ್ಲಿ
+      description: Semolina and curd idli with cashew and curry leaf, served with potato saagu.
+      price: 65
+      contains: [dairy, wheat, nuts]
+    - name: Benne dosa
+      kannada: ಬೆಣ್ಣೆ ದೋಸೆ
+      description: Small, thick and cooked in white butter, with potato palya on the side.
+      price: 95
+      contains: [dairy]
+    - name: Set dosa
+      kannada: ಸೆಟ್ ದೋಸೆ
+      description: Three soft, spongy dosas with vegetable saagu.
+      price: 75
+    - name: Khara bath
+      kannada: ಖಾರಾ ಬಾತ್
+      description: Roasted semolina with vegetables, green chilli and ghee.
+      price: 45
+      contains: [dairy, wheat, nuts]
+    - name: Kesari bath
+      kannada: ಕೇಸರಿ ಬಾತ್
+      description: Sweet semolina with saffron, ghee, raisins and cashew.
+      price: 45
+      contains: [dairy, wheat, nuts]
+    - name: Poori saagu
+      kannada: ಪೂರಿ ಸಾಗು
+      description: Three puffed pooris with potato and vegetable saagu.
+      price: 75
+      contains: [wheat]
+
+- id: meals
+  order: 2
+  title: Meals
+  kannada: ಊಟ
+  served: { from: '12:00', until: '15:00' }
+  items:
+    - name: South Indian meals
+      kannada: ಊಟ
+      description: Chapati, rice, sambar, rasam, two palya, curd, papad, pickle and the day's sweet.
+      price: 150
+      contains: [dairy, wheat]
+    - name: Bisi bele bath
+      kannada: ಬಿಸಿ ಬೇಳೆ ಬಾತ್
+      description: Rice and toor dal cooked down with vegetables and house spice, topped with boondi.
+      price: 80
+      contains: [dairy, nuts]
+    - name: Puliyogare
+      kannada: ಪುಳಿಯೋಗರೆ
+      description: Tamarind rice with peanuts, sesame and curry leaf.
+      price: 60
+      contains: [nuts]
+    - name: Curd rice
+      kannada: ಮೊಸರನ್ನ
+      description: Cool, with ginger, green chilli and a mustard tempering.
+      price: 60
+      contains: [dairy]
+    - name: Akki rotti
+      kannada: ಅಕ್ಕಿ ರೊಟ್ಟಿ
+      description: Rice flour flatbread with onion, dill and coconut, patted out by hand.
+      price: 70
+
+- id: evening
+  order: 3
+  title: Evening tiffin
+  kannada: ಸಂಜೆ ತಿಂಡಿ
+  served: { from: '16:00', until: '20:30' }
+  items:
+    - name: Goli baje
+      kannada: ಗೋಳಿ ಬಜೆ
+      description: Soft fried dumplings of flour and curd, with coconut chutney.
+      price: 60
+      contains: [dairy, wheat]
+    - name: Mangaluru buns
+      kannada: ಮಂಗಳೂರು ಬನ್ಸ್
+      description: Two slightly sweet banana pooris, with chutney and sambar.
+      price: 55
+      contains: [dairy, wheat]
+    - name: Maddur vade
+      kannada: ಮದ್ದೂರು ವಡೆ
+      description: Flat, crunchy and full of onion.
+      price: 40
+      contains: [wheat]
+    - name: Onion dosa
+      kannada: ಈರುಳ್ಳಿ ದೋಸೆ
+      description: Onion and green chilli pressed into the batter while it cooks.
+      price: 90
+
+- id: drinks
+  order: 4
+  title: Coffee and drinks
+  kannada: ಕಾಫಿ
+  items:
+    - name: Filter coffee
+      kannada: ಫಿಲ್ಟರ್ ಕಾಫಿ
+      description: Strong decoction and hot milk, poured between tumbler and davara until it froths.
+      price: 25
+      contains: [dairy]
+      popular: true
+      image: ../assets/dishes/filter-coffee.svg
+    - name: Tea
+      kannada: ಚಹಾ
+      description: Boiled with milk and a little ginger.
+      price: 20
+      contains: [dairy]
+    - name: Badami milk
+      kannada: ಬಾದಾಮಿ ಹಾಲು
+      description: Almond milk with saffron and cardamom, hot or cold.
+      price: 45
+      contains: [dairy, nuts]
+    - name: Masala majjige
+      kannada: ಮಸಾಲೆ ಮಜ್ಜಿಗೆ
+      description: Thin buttermilk with ginger, coriander and salt.
+      price: 25
+      contains: [dairy]
+
+- id: sweets
+  order: 5
+  title: Sweets
+  kannada: ಸಿಹಿ
+  items:
+    - name: Mysore pak
+      kannada: ಮೈಸೂರು ಪಾಕ್
+      description: Gram flour, sugar and a lot of ghee. Two pieces.
+      price: 40
+      contains: [dairy]
+    - name: Holige
+      kannada: ಹೋಳಿಗೆ
+      description: Thin flatbread filled with jaggery and chana dal, with ghee on top.
+      price: 45
+      contains: [dairy, wheat]
+    - name: Shavige payasa
+      kannada: ಶಾವಿಗೆ ಪಾಯಸ
+      description: Vermicelli cooked in sweet milk with cashew and raisins.
+      price: 50
+      contains: [dairy, wheat, nuts]

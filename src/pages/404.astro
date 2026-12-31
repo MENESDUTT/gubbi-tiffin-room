@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page doesn’t exist or has moved."
+  noIndex
+>
+  <div class="container">
+    <h1>That page isn’t on the menu</h1>
+    <p>The link may be old, or the address may have a typo.</p>
+    <a class="button" href="/menu/">
+      See the menu
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  div {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+    padding-block: clamp(3rem, 10vw, 7rem);
+  }
+
+  h1 {
+    max-width: 14ch;
+    font-size: var(--text-hero);
+  }
+
+  p {
+    font-size: var(--text-lg);
+  }
+</style>

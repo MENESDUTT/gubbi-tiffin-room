@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import OpeningHours from '../components/OpeningHours.astro';
+import Signboard from '../components/Signboard.astro';
+import { restaurant } from '../data/restaurant';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getMenu } from '../lib/menu';
+import { getRestaurantData } from '../lib/structured-data';
+
+const { address, phone } = restaurant;
+const questions = (await getCollection('questions')).sort(
+  (a, b) => Number(a.id) - Number(b.id),
+);
+---
+
+<BaseLayout
+  title={`Opening hours, address and parking | ${restaurant.name}`}
+  description={`Find ${restaurant.name} at ${address.street}, ${address.area}, ${address.city}. Open ${restaurant.hoursSummary}.`}
+  structuredData={getRestaurantData(Astro.site!, await getMenu())}
+>
+  <div class="container">
+    <div class="intro">
+      <h1>Visit</h1>
+      <p data-open-status>{restaurant.hoursSummary}</p>
+    </div>
+
+    <div class="columns">
+      <Signboard>
+        <h2>{address.street}</h2>
+        <p class="area">
+          {address.area}, {address.city} {address.postalCode}
+        </p>
+        <div class="actions">
+          <a class="button" href={restaurant.mapUrl}>
+            Get directions
+          </a>
+          <a class="button button--outline" href={`tel:${phone.link}`}>
+            Call {phone.display}
+          </a>
+        </div>
+      </Signboard>
+      <OpeningHours />
+    </div>
+
+    <section class="section" aria-labelledby="questions-title">
+      <h2 id="questions-title">Before you come</h2>
+      <dl>
+        {questions.map(({ data }) => (
+          <div>
+            <dt>{data.question}</dt>
+            <dd>{data.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding-block: clamp(1.5rem, 4vw, 3rem) 2rem;
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  h1 {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-hero);
+    font-stretch: 125%;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    align-items: center;
+    gap: 2rem 4rem;
+  }
+
+  .area {
+    margin-top: 0.75rem;
+    font-size: var(--text-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  dl {
+    margin-top: 1.5rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.25rem 4rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--steel);
+  }
+
+  dt {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import { restaurant } from '../data/restaurant';
+
+const links = [
+  { href: '/menu/', label: 'Menu' },
+  { href: '/visit/', label: 'Visit' },
+];
+---
+
+<header class="container header">
+  <a class="brand" href="/">
+    <img src="/favicon.svg" alt="" width="48" height="48" />
+    <span>{restaurant.name}</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {links.map(({ href, label }) => (
+        <li>
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+            {label}
+          </a>
+        </li>
+      ))}
+      <li class="call">
+        <a href={`tel:${restaurant.phone.link}`}>{restaurant.phone.display}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-lg);
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1.05;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.25rem, 2vw, 1.25rem);
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--enamel);
+    text-decoration-thickness: 3px;
+  }
+
+  @media (max-width: 40rem) {
+    .brand {
+      max-width: 11rem;
+      font-size: var(--text-base);
+    }
+
+    /* The phone number is still in the footer and on the visit page. */
+    .call {
+      display: none;
+    }
+  }
+</style>

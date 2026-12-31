@@ -1,0 +1,103 @@
+---
+/**
+ * Buttons that hide dishes containing dairy, wheat or nuts.
+ * They need JavaScript, so they stay hidden until the script below runs.
+ */
+const options = ['dairy', 'wheat', 'nuts'];
+---
+
+<div class="filter" data-menu-filter hidden>
+  <p id="filter-label">Leave out dishes with</p>
+  <ul aria-labelledby="filter-label">
+    {options.map((option) => (
+      <li>
+        <button type="button" aria-pressed="false" data-ingredient={option}>
+          {option}
+        </button>
+      </li>
+    ))}
+  </ul>
+  <p class="result" aria-live="polite" data-filter-result></p>
+</div>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-menu-filter]');
+  const result = document.querySelector<HTMLElement>('[data-filter-result]');
+  const dishes = [...document.querySelectorAll<HTMLElement>('[data-contains]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-menu-section]')];
+
+  if (filter && result) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('[data-ingredient]')];
+
+    const applyFilter = () => {
+      const avoided = buttons
+        .filter((button) => button.getAttribute('aria-pressed') === 'true')
+        .map((button) => button.dataset.ingredient!);
+
+      for (const dish of dishes) {
+        const contains = dish.dataset.contains!.split(' ');
+        dish.hidden = avoided.some((ingredient) => contains.includes(ingredient));
+      }
+      for (const section of sections) {
+        section.hidden = !section.querySelector('[data-contains]:not([hidden])');
+      }
+
+      const visible = dishes.filter((dish) => !dish.hidden).length;
+      result.textContent = avoided.length
+        ? `Showing ${visible} of ${dishes.length} dishes`
+        : '';
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const isPressed = button.getAttribute('aria-pressed') === 'true';
+        button.setAttribute('aria-pressed', String(!isPressed));
+        applyFilter();
+      });
+    }
+    filter.hidden = false;
+  }
+</script>
+
+<style>
+  .filter,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .filter {
+    column-gap: 1rem;
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.25rem 1.125rem;
+    border: 2px solid var(--enamel);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--enamel);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--white);
+  }
+
+  button[aria-pressed='true'] {
+    background: var(--enamel);
+    color: var(--white);
+  }
+
+  button[aria-pressed='true']::before {
+    content: '✕ ' / '';
+  }
+
+  .result {
+    color: var(--ink-soft);
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import MenuBoard from '../components/MenuBoard.astro';
+import MenuFilter from '../components/MenuFilter.astro';
+import { restaurant } from '../data/restaurant';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getMenu } from '../lib/menu';
+import { getRestaurantData } from '../lib/structured-data';
+
+const menu = await getMenu();
+---
+
+<BaseLayout
+  title={`Menu and prices | ${restaurant.name}, Basavanagudi`}
+  description={`The full ${restaurant.name} menu with prices: idli, dosa, chow chow bath, South Indian meals, evening tiffin and filter coffee. All vegetarian.`}
+  structuredData={getRestaurantData(Astro.site!, menu)}
+>
+  <div class="container">
+    <div class="intro">
+      <h1>Menu</h1>
+      <p>
+        Everything is vegetarian, with no egg. Ghee, butter and curd are marked as dairy.
+        It’s all cooked in one kitchen, so if you have an allergy, please ask at the till.
+      </p>
+      <MenuFilter />
+    </div>
+  </div>
+
+  <nav class="sections" aria-label="Menu sections">
+    <ul class="container">
+      {menu.map((section) => (
+        <li>
+          <a href={`#${section.id}`}>{section.title}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="container">
+    {menu.map((section) => (
+      <MenuBoard section={section} />
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: clamp(1.5rem, 4vw, 3rem) 1.5rem;
+  }
+
+  h1 {
+    font-size: var(--text-hero);
+    font-stretch: 125%;
+  }
+
+  .intro > p {
+    max-width: 62ch;
+  }
+
+  .sections {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    border-block: 1px solid var(--steel);
+    background: var(--porcelain);
+  }
+
+  .sections ul {
+    display: flex;
+    gap: 0.25rem 1.5rem;
+    overflow-x: auto;
+  }
+
+  .sections a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .sections a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--enamel);
+    text-decoration-thickness: 3px;
+  }
+</style>

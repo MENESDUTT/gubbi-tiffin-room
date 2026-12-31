@@ -1,0 +1,32 @@
+/*
+ * Fonts are served from our own site, so no visitor data goes to Google.
+ * We load only the three files we need. The full Kannada family alone is 300 KB.
+ */
+@font-face {
+  font-family: 'Anek Latin';
+  font-display: swap;
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  src: url('@fontsource-variable/anek-latin/files/anek-latin-latin-wdth-normal.woff2')
+    format('woff2');
+  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+}
+
+/* The rupee sign. It isn't in the file above, so it comes from a 1 KB file. */
+@font-face {
+  font-family: 'Anek Latin';
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('@fontsource/anek-kannada/files/anek-kannada-latin-ext-700-normal.woff2')
+    format('woff2');
+  unicode-range: U+20B9;
+}
+
+@font-face {
+  font-family: 'Anek Kannada';
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/anek-kannada/files/anek-kannada-kannada-700-normal.woff2')
+    format('woff2');
+  unicode-range: U+0C80-0CFF, U+200C-200D;
+}
